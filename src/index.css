@@ -1,0 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Smart Tourist Safety Portal Design System */
+
+@layer base {
+  :root {
+    /* Core brand colors */
+    --background: 0 0% 100%;
+    --foreground: 215 25% 17%;
+    
+    /* Primary blue theme - trust and security */
+    --primary: 214 84% 56%;
+    --primary-light: 214 84% 65%;
+    --primary-dark: 214 84% 45%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Government/Trust colors */
+    --trust: 214 84% 56%;
+    --trust-light: 214 100% 97%;
+    --trust-foreground: 0 0% 100%;
+    
+    /* Alert system colors */
+    --danger: 0 84% 60%;
+    --danger-light: 0 84% 95%;
+    --danger-foreground: 0 0% 100%;
+    
+    --warning: 45 93% 58%;
+    --warning-light: 45 93% 95%;
+    --warning-foreground: 0 0% 9%;
+    
+    --success: 142 76% 36%;
+    --success-light: 142 76% 95%;
+    --success-foreground: 0 0% 100%;
+    
+    /* Neutral grays */
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --border: 214.3 31.8% 91.4%;
+    
+    /* Card and surface colors */
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 17%;
+    
+    /* Interactive elements */
+    --accent: 210 40% 96%;
+    --accent-foreground: 215 25% 17%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 214 84% 56%;
+    
+    /* Legacy shadcn colors for compatibility */
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 215 25% 17%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 17%;
+    
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 215 25% 12%;
+    --foreground: 0 0% 95%;
+    --primary: 214 84% 65%;
+    --primary-foreground: 215 25% 12%;
+    --card: 215 25% 15%;
+    --card-foreground: 0 0% 95%;
+    --muted: 215 25% 18%;
+    --muted-foreground: 215 15% 65%;
+    --border: 215 25% 25%;
+    --input: 215 25% 25%;
+    --accent: 215 25% 20%;
+    --accent-foreground: 0 0% 95%;
+    --ring: 214 84% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-['Inter',sans-serif];
+  }
+}
+
+@layer components {
+  /* Custom component styles */
+  .hero-gradient {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary-dark)) 100%);
+  }
+  
+  .card-gradient {
+    background: linear-gradient(145deg, hsl(var(--card)) 0%, hsl(var(--muted)) 100%);
+  }
+  
+  .safety-indicator-safe {
+    background: linear-gradient(135deg, hsl(var(--success)) 0%, hsl(142 76% 45%) 100%);
+  }
+  
+  .safety-indicator-warning {
+    background: linear-gradient(135deg, hsl(var(--warning)) 0%, hsl(45 93% 65%) 100%);
+  }
+  
+  .safety-indicator-danger {
+    background: linear-gradient(135deg, hsl(var(--danger)) 0%, hsl(0 84% 70%) 100%);
+  }
+  
+  .glass-effect {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  
+  .sos-button {
+    background: linear-gradient(135deg, hsl(var(--danger)) 0%, hsl(0 84% 70%) 100%);
+    box-shadow: 0 0 30px hsl(var(--danger) / 0.4);
+    transition: all 0.2s ease-in-out;
+  }
+  
+  .sos-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 40px hsl(var(--danger) / 0.6);
+  }
+  
+  .stat-card {
+    transition: transform 0.3s ease-in-out;
+  }
+  
+  .stat-card:hover {
+    transform: translateY(-2px);
+  }
+}
